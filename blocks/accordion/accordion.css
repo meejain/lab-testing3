@@ -1,0 +1,89 @@
+main .accordion {
+  margin: 0;
+  padding: 0;
+}
+
+main .accordion .accordion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .accordion .accordion-item {
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+  margin-bottom: 8px;
+}
+
+main .accordion .accordion-item:last-child {
+  margin-bottom: 0;
+}
+
+main .accordion .accordion-title {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+main .accordion .accordion-title:hover {
+  background-color: var(--light-color);
+}
+
+main .accordion .accordion-title:focus {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+main .accordion .accordion-title::after {
+  content: '+';
+  font-size: 24px;
+  font-weight: 300;
+  flex-shrink: 0;
+  margin-left: 16px;
+  transition: transform 0.2s ease;
+}
+
+main .accordion .accordion-title[aria-expanded="true"]::after {
+  content: '−';
+}
+
+main .accordion .accordion-content {
+  padding: 0 24px 16px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+main .accordion .accordion-content[hidden] {
+  display: none;
+}
+
+main .accordion .accordion-content > *:first-child {
+  margin-top: 0;
+}
+
+main .accordion .accordion-content > *:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  main .accordion .accordion-title {
+    padding: 20px 32px;
+  }
+
+  main .accordion .accordion-content {
+    padding: 0 32px 20px;
+  }
+}
